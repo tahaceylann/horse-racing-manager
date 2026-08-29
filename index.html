@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<title>Şampiyon Ahır</title>
+<meta name="description" content="Atlarını topla, antrenman yaptır, liglerde yarıştır — kendi şampiyon ahırını kur." />
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Şampiyon Ahır" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#150f0a" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png" />
+<link rel="manifest" href="manifest.json" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="splash" class="splash">
+  <div class="splash-icon" id="splashHorseIcon"></div>
+  <div class="splash-title">Şampiyon Ahır</div>
+  <div class="splash-sub">Atını yetiştir, liglerde koş</div>
+  <div class="splash-bar"><div class="splash-bar-fill" id="splashBarFill"></div></div>
+</div>
+
+<div id="app" class="app hidden">
+
+  <!-- ------------------------ ANA EKRAN ------------------------ -->
+  <section class="screen" id="screen-home" data-screen="home">
+    <header class="home-topbar">
+      <div class="currency-pill"><span class="cur-icon">🪙</span><span id="coinLabel">0</span></div>
+      <div class="currency-pill"><span class="cur-icon">💎</span><span id="gemLabel">0</span></div>
+      <div class="race-pill">Yarış <span id="raceLabel">1</span></div>
+    </header>
+
+    <div class="home-hero">
+      <h1 class="home-hero-title">🏆 Şampiyon Ahır</h1>
+      <p class="home-hero-sub" id="raceNameLabel">Bronz Lig — Sprint</p>
+    </div>
+
+    <div class="active-horse-card" id="activeHorsePreview"></div>
+
+    <button class="btn-race" id="raceBtn">🏇 Yarışa Gir</button>
+
+    <div class="energy-panel">
+      <div class="energy-panel-head">
+        <span>⚡ Enerji</span>
+        <span class="energy-eta" id="energyEtaLabel">Dolu</span>
+      </div>
+      <div class="energy-panel-row">
+        <div class="energy-bar-outer"><div class="energy-bar-fill" id="energyBarFill"></div></div>
+        <b id="energyLabel">10/10</b>
+      </div>
+    </div>
+
+    <div class="home-menu-row">
+      <button class="home-menu-btn" id="openStableBtn"><span class="hm-icon">🐎</span><span>Ahır</span></button>
+      <button class="home-menu-btn" id="openTrainingBtn"><span class="hm-icon">🏋️</span><span>Antrenman</span></button>
+      <button class="home-menu-btn" id="openScoutBtn"><span class="hm-icon">🔭</span><span>Avcılık</span></button>
+      <button class="home-menu-btn" id="openRacesBtn"><span class="hm-icon">🗺️</span><span>Yarışlar</span></button>
+      <button class="home-menu-btn" id="openShopBtn"><span class="hm-icon">🛍️</span><span>Mağaza</span></button>
+      <button class="home-menu-btn" id="openSettingsBtn"><span class="hm-icon">⚙️</span><span>Ayarlar</span></button>
+    </div>
+  </section>
+
+  <!-- ------------------------ AHIR (KADRO) ------------------------ -->
+  <section class="screen" id="screen-stable" data-screen="stable" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Ahır</h2>
+      <div class="currency-pill small"><span class="cur-icon">🪙</span><span id="coinLabelStable">0</span></div>
+    </header>
+    <p class="panel-desc">Yarışa göndereceğin atı seç. İstatistikleri Antrenman ekranından yükseltebilirsin.</p>
+    <div class="horse-grid" id="stableGrid"></div>
+  </section>
+
+  <!-- ------------------------ ANTRENMAN ------------------------ -->
+  <section class="screen" id="screen-training" data-screen="training" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Antrenman</h2>
+      <div class="currency-pill small"><span class="cur-icon">⚡</span><span id="energyLabelTraining">10/10</span></div>
+    </header>
+    <p class="panel-desc">Bir at ve geliştirmek istediğin istatı seç, sonra tam zamanında dokunarak antrenman yap!</p>
+    <div class="mini-horse-row" id="trainingHorseSelect"></div>
+    <div class="stat-select-row" id="trainingStatRow"></div>
+    <button class="btn btn-primary" id="trainingStartBtn" hidden>🏇 Antrenmana Başla</button>
+    <div class="training-game" id="trainingGameArea" hidden>
+      <div class="training-track">
+        <div class="training-target" id="trainingTarget"></div>
+        <div class="training-marker" id="trainingMarker"></div>
+      </div>
+      <button class="btn btn-primary btn-big" id="trainingStopBtn">✋ DUR!</button>
+      <div class="training-result" id="trainingResultLabel" hidden></div>
+    </div>
+  </section>
+
+  <!-- ------------------------ AVCILIK ------------------------ -->
+  <section class="screen" id="screen-scout" data-screen="scout" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Avcılık</h2>
+    </header>
+    <div class="panel-card banner-card standard">
+      <h3>🔭 Yetenek Avcısı</h3>
+      <p class="panel-desc">Sıradan/Nadir/Efsanevi Öncesi atlar. Jeton ile ara. <span id="scoutPityLabel"></span></p>
+      <div class="currency-pill small"><span class="cur-icon">🪙</span><span id="coinLabelScout">0</span></div>
+      <div class="scout-btn-row">
+        <button class="btn btn-secondary" id="scoutStd1Btn">1x Ara (🪙60)</button>
+        <button class="btn btn-primary" id="scoutStd10Btn">10x Ara (🪙540)</button>
+      </div>
+    </div>
+    <div class="panel-card banner-card premium">
+      <h3>💎 Şampiyon Kutusu</h3>
+      <p class="panel-desc">Tüm nadirlikler dahil (Efsanevi de olabilir!). Elmas ile ara. <span id="championPityLabel"></span></p>
+      <div class="currency-pill small"><span class="cur-icon">💎</span><span id="gemLabelScout">0</span></div>
+      <div class="scout-btn-row">
+        <button class="btn btn-secondary" id="scoutPrem1Btn">1x Ara (💎150)</button>
+        <button class="btn btn-primary" id="scoutPrem10Btn">10x Ara (💎1350)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------ YARIŞ TAKVİMİ ------------------------ -->
+  <section class="screen" id="screen-races" data-screen="races" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Yarış Takvimi</h2>
+    </header>
+    <div class="race-list" id="raceList"></div>
+  </section>
+
+  <!-- ------------------------ MAĞAZA ------------------------ -->
+  <section class="screen" id="screen-shop" data-screen="shop" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Mağaza</h2>
+      <div class="currency-pill small"><span class="cur-icon">💎</span><span id="gemLabelShop">0</span></div>
+    </header>
+    <p class="demo-shop-note">⚠️ Bu bir <b>demo mağaza</b>: hiçbir gerçek ödeme alınmaz. Gerçek para tahsilatı için Stripe/RevenueCat gibi bir ödeme sağlayıcısı entegrasyonu gerekir.</p>
+
+    <div class="panel-card pack-card starter" id="starterBundleCard" hidden>
+      <div class="pack-tag">Tek Seferlik!</div>
+      <h3>🎁 Başlangıç Paketi</h3>
+      <p class="panel-desc">💎500 + 🪙1500 — çok özel bir fiyata</p>
+      <button class="pack-buy-btn">₺49,99</button>
+    </div>
+
+    <h3 class="section-title">💎 Elmas Paketleri</h3>
+    <div class="pack-grid" id="gemPackGrid"></div>
+
+    <div class="panel-card">
+      <h3>⚡ Enerjiyi Doldur</h3>
+      <p class="panel-desc">Enerjini anında tam doldur, antrenmana devam et.</p>
+      <button class="btn btn-primary" id="energyBoostBtn">💎 <span id="energyBoostCostLabel">60</span> — Doldur</button>
+    </div>
+  </section>
+
+  <!-- ------------------------ AYARLAR ------------------------ -->
+  <section class="screen" id="screen-settings" data-screen="settings" hidden>
+    <header class="sub-topbar">
+      <button class="back-btn" data-back="home">‹</button>
+      <h2>Ayarlar</h2>
+    </header>
+    <div class="panel-card">
+      <div class="setting-row"><span>🔊 Ses efektleri</span><label class="switch"><input type="checkbox" id="soundToggle" checked><span class="slider"></span></label></div>
+      <div class="setting-row"><span>✨ Ekran sarsıntısı</span><label class="switch"><input type="checkbox" id="shakeToggle" checked><span class="slider"></span></label></div>
+    </div>
+    <div class="panel-card">
+      <h3>💾 Kayıt</h3>
+      <p class="panel-desc">İlerlemen bu cihazda otomatik saklanır.</p>
+      <button class="btn btn-secondary" id="exportBtn">Kaydı Dışa Aktar</button>
+      <button class="btn btn-secondary" id="importBtn">Kaydı İçe Aktar</button>
+      <button class="btn btn-danger" id="resetBtn">Oyunu Sıfırla</button>
+    </div>
+  </section>
+
+  <!-- ------------------------ YARIŞ EKRANI ------------------------ -->
+  <section class="screen screen-race" id="screen-race" data-screen="race" hidden>
+    <header class="race-topbar">
+      <button class="race-exit" id="raceExitBtn">✕</button>
+      <div class="race-name-pill" id="raceNameLabelInBattle">Bronz Lig — Sprint</div>
+      <button class="race-speed-btn" id="raceSpeedBtn">1x</button>
+    </header>
+    <div class="race-stats-row">
+      <span>📏 <b id="raceProgressLabel">0%</b></span>
+      <span>🏇 Sıra <b id="racePositionLabel">1/6</b></span>
+    </div>
+    <div class="race-canvas-wrap" id="raceCanvasWrap">
+      <canvas id="raceCanvas"></canvas>
+    </div>
+  </section>
+
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden"><div class="modal" id="modalBox"></div></div>
+<div id="toastArea" class="toast-area"></div>
+
+<script src="theme.js"></script>
+<script src="app.js"></script>
+<script src="race.js"></script>
+</body>
+</html>
